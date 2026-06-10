@@ -1,556 +1,405 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visionary Pro — Editorial landing yang lebih manusiawi</title>
-  <meta name="description" content="Landing page editorial dengan komposisi tegas, copy singkat, dan visual yang tidak terasa template AI." />
-  <style>
-    :root {
-      --bg: #f6f1ea;
-      --bg-2: #111111;
-      --panel: #fffaf4;
-      --panel-2: #181818;
-      --ink: #111111;
-      --ink-2: rgba(17,17,17,.72);
-      --ink-soft: rgba(17,17,17,.55);
-      --line: rgba(17,17,17,.12);
-      --line-dark: rgba(255,255,255,.12);
-      --accent: #2457ff;
-      --shadow: 0 28px 80px rgba(17,17,17,.14);
-      --radius-xl: 34px;
-      --radius-lg: 26px;
-      --radius-md: 18px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(900px 520px at 82% -10%, rgba(36,87,255,.12), transparent 55%),
-        radial-gradient(700px 420px at 10% 8%, rgba(17,17,17,.04), transparent 50%),
-        linear-gradient(180deg, #f8f3ec 0%, var(--bg) 38%, #f4eee6 100%);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-    .nav {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px) saturate(160%);
-      background: rgba(246,241,234,.72);
-      border-bottom: 1px solid rgba(17,17,17,.08);
-    }
-    .nav-inner {
-      height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -.03em;
-    }
-    .brand-mark {
-      width: 32px; height: 32px; border-radius: 11px;
-      background: linear-gradient(135deg, #111111 0%, #4b4b4b 70%, #2457ff 100%);
-      box-shadow: 0 12px 24px rgba(17,17,17,.18);
-    }
-    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--ink-soft); }
-    .nav-links a:hover { color: var(--ink); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 46px; padding: 0 18px; border-radius: 999px;
-      border: 1px solid transparent; font-weight: 600; letter-spacing: -.01em;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 14px 32px rgba(36,87,255,.24);
-    }
-    .btn-secondary {
-      background: rgba(17,17,17,.04);
-      border-color: rgba(17,17,17,.12);
-      color: var(--ink);
-    }
-
-    .hero {
-      padding: 42px 0 22px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 28px;
-      align-items: center;
-      min-height: calc(100vh - 96px);
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 10px 14px; border-radius: 999px;
-      background: rgba(255,255,255,.52);
-      border: 1px solid rgba(17,17,17,.08);
-      color: var(--ink-soft); font-size: 13px;
-      box-shadow: 0 8px 28px rgba(17,17,17,.04);
-    }
-    .eyebrow-dot {
-      width: 8px; height: 8px; border-radius: 999px; background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(36,87,255,.10);
-    }
-    .hero h1 {
-      margin: 22px 0 14px;
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: clamp(54px, 7.8vw, 98px);
-      line-height: .96;
-      letter-spacing: -.05em;
-      max-width: 10ch;
-      font-weight: 700;
-    }
-    .hero p {
-      margin: 0 0 26px;
-      max-width: 58ch;
-      color: var(--ink-2);
-      font-size: clamp(17px, 2vw, 20px);
-      line-height: 1.7;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-
-    .hero-notes {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
-      margin-top: 24px; max-width: 680px;
-    }
-    .note {
-      padding: 16px 16px 15px; border-radius: 18px; background: rgba(255,255,255,.58);
-      border: 1px solid rgba(17,17,17,.08);
-      box-shadow: 0 10px 26px rgba(17,17,17,.04);
-    }
-    .note b { display: block; margin-bottom: 4px; font-size: 15px; }
-    .note span { color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
-
-    .media-stack {
-      position: relative;
-      min-height: 680px;
-      display: grid;
-      align-items: center;
-      justify-items: end;
-    }
-    .media-panel {
-      border-radius: 34px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(17,17,17,.08);
-      background: #e9e2d8;
-    }
-    .media-main {
-      width: min(100%, 560px);
-      aspect-ratio: 4 / 5.2;
-      transform: rotate(-2.5deg);
-      position: relative;
-    }
-    .media-main img {
-      width: 100%; height: 100%; object-fit: cover;
-    }
-    .media-main::after {
-      content: "";
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(17,17,17,.06) 0%, rgba(17,17,17,.22) 100%);
-      pointer-events: none;
-    }
-    .media-side {
-      position: absolute;
-      left: 0;
-      top: 56px;
-      width: 240px;
-      background: #fffdf8;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 16px 42px rgba(17,17,17,.10);
-      border: 1px solid rgba(17,17,17,.08);
-      transform: rotate(4deg);
-    }
-    .media-side img { width: 100%; height: 260px; object-fit: cover; }
-    .media-side .caption {
-      padding: 14px 15px 16px;
-      color: var(--ink-2);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    .float-card {
-      position: absolute;
-      right: 26px;
-      bottom: 30px;
-      width: 220px;
-      padding: 16px 16px 15px;
-      border-radius: 22px;
-      background: rgba(17,17,17,.90);
-      color: #fff;
-      box-shadow: 0 18px 36px rgba(17,17,17,.24);
-    }
-    .float-card .kpi { font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
-    .float-card .small { margin-top: 4px; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.45; }
-
-    .section { padding: 34px 0; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: end; gap: 20px;
-      margin-bottom: 20px;
-    }
-    .section h2 {
-      margin: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: clamp(34px, 4.8vw, 62px);
-      line-height: .98;
-      letter-spacing: -.05em;
-    }
-    .desc {
-      margin: 0; max-width: 56ch; color: var(--ink-2); line-height: 1.65;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-    .card {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-xl);
-      background: rgba(255,255,255,.58);
-      border: 1px solid rgba(17,17,17,.08);
-      box-shadow: 0 14px 34px rgba(17,17,17,.06);
-      min-height: 300px;
-    }
-    .card-inner { padding: 24px; position: relative; z-index: 2; }
-    .tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 11px; border-radius: 999px;
-      background: rgba(17,17,17,.05); color: var(--ink-soft);
-      font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
-    }
-    .card h3 {
-      margin: 14px 0 10px;
-      font-size: clamp(24px, 2.6vw, 38px);
-      line-height: 1.02;
-      letter-spacing: -.05em;
-    }
-    .card p { margin: 0; color: var(--ink-2); line-height: 1.65; }
-    .card .img {
-      position: absolute; inset: auto 0 0 0; height: 58%;
-    }
-    .card .img img { width: 100%; height: 100%; object-fit: cover; }
-    .card .fade {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(255,255,255,.02) 0%, rgba(255,255,255,.00) 22%, rgba(255,255,255,.14) 60%, rgba(255,255,255,.92) 100%);
-    }
-
-    .grid-a { grid-column: span 7; }
-    .grid-b { grid-column: span 5; }
-    .grid-c { grid-column: span 4; }
-    .grid-d { grid-column: span 8; }
-
-    .split {
-      display: grid; grid-template-columns: 1.02fr .98fr; gap: 18px; align-items: stretch;
-    }
-    .panel {
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      border: 1px solid rgba(17,17,17,.08);
-      box-shadow: 0 16px 42px rgba(17,17,17,.08);
-    }
-    .panel-media { min-height: 520px; background: #ddd1c4; }
-    .panel-media img { width: 100%; height: 100%; object-fit: cover; }
-    .panel-copy {
-      background: rgba(255,255,255,.62);
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .quote {
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: clamp(30px, 3.7vw, 52px);
-      line-height: 1.02;
-      letter-spacing: -.05em;
-      margin: 0 0 14px;
-    }
-    .bullet-list { display: grid; gap: 12px; }
-    .bullet {
-      display: flex; gap: 12px; align-items: flex-start;
-      padding: 14px 14px; border-radius: 18px;
-      background: rgba(17,17,17,.04);
-      border: 1px solid rgba(17,17,17,.06);
-    }
-    .bullet i {
-      width: 12px; height: 12px; margin-top: 4px; border-radius: 50%;
-      background: var(--accent); flex: 0 0 auto;
-    }
-    .bullet b { display: block; margin-bottom: 3px; }
-    .bullet span { color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
-
-    .specs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-      margin-top: 8px;
-    }
-    .spec {
-      background: rgba(255,255,255,.58);
-      border: 1px solid rgba(17,17,17,.08);
-      border-radius: 22px;
-      padding: 18px;
-      min-height: 128px;
-    }
-    .spec strong { display: block; font-size: 30px; letter-spacing: -.05em; margin-bottom: 5px; }
-    .spec span { color: var(--ink-soft); line-height: 1.55; font-size: 14px; }
-
-    .cta {
-      margin: 28px 0 52px;
-      padding: 30px;
-      border-radius: 34px;
-      background: var(--bg-2);
-      color: #fff;
-      display: flex; justify-content: space-between; gap: 18px; align-items: center; flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-    .cta h3 {
-      margin: 0 0 8px;
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: clamp(28px, 3.2vw, 42px);
-      line-height: 1.03;
-      letter-spacing: -.04em;
-    }
-    .cta p { margin: 0; color: rgba(255,255,255,.72); max-width: 58ch; line-height: 1.6; }
-    .cta .btn-secondary { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.12); }
-
-    footer {
-      padding: 22px 0 44px;
-      color: var(--ink-soft);
-      border-top: 1px solid rgba(17,17,17,.08);
-    }
-    .footer-inner {
-      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center;
-    }
-    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .foot-links a:hover { color: var(--ink); }
-
-    @media (max-width: 980px) {
-      .hero-grid, .split { grid-template-columns: 1fr; }
-      .media-stack { min-height: 620px; justify-items: center; }
-      .media-main { transform: none; width: 100%; max-width: 520px; }
-      .media-side { position: relative; left: auto; top: auto; width: min(100%, 280px); margin: 0 auto 18px; transform: none; }
-      .float-card { right: 14px; bottom: 14px; }
-      .grid-a, .grid-b, .grid-c, .grid-d { grid-column: span 12; }
-      .specs { grid-template-columns: repeat(2, 1fr); }
-      .section-head { flex-direction: column; align-items: start; }
-    }
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 24px; }
-      .hero h1 { max-width: 100%; }
-      .hero-notes { grid-template-columns: 1fr; }
-      .specs { grid-template-columns: 1fr; }
-      .cta { padding: 24px; }
-      .panel-copy { padding: 22px; }
-      .card h3 { font-size: 24px; }
-      .section { padding: 30px 0; }
-      .float-card { width: 190px; }
-    }
-  </style>
+  <title>Visionary Pro — modular landing yang rapi</title>
+  <meta name="description" content="Landing page modular dengan struktur rapi, visual editorial, dan interaksi ringan." />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script defer src="scripts/main.js"></script>
+  <script defer src="scripts/animations.js"></script>
+  <script defer src="scripts/ui.js"></script>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <div class="brand">
-        <div class="brand-mark"></div>
-        <div>Visionary Pro</div>
-      </div>
-      <nav class="nav-links">
-        <a href="#perubahan">Perubahan</a>
-        <a href="#visual">Visual</a>
-        <a href="#detail">Detail</a>
-        <a href="#tindakan">Tindakan</a>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Visionary Pro home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Visionary Pro</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#masalah">Masalah</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#proses">Proses</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-secondary" href="#tindakan">Lihat versi baru</a>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#prinsip">Lihat prinsip</a>
+        <a class="btn btn-primary" href="#cta">Mulai redesign</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka navigasi">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu__panel">
+        <a href="#masalah">Masalah</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#proses">Proses</a>
+        <a href="#paket">Paket</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary mobile-menu__cta" href="#cta">Mulai redesign</a>
+      </div>
+      <button class="mobile-menu__backdrop" type="button" aria-label="Tutup navigasi"></button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="top">
+    <section class="hero section-pad">
       <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Revisi yang lebih tenang, lebih tegas</div>
-          <h1>Gak usah sok futuristik. Bikin yang enak dilihat aja.</h1>
-          <p>
-            Gue buang rasa “template AI”-nya: copy dipendekin, gambar dibuat lebih nyata, dan ritme layout dibikin lebih berani.
-            Hasilnya harus terasa seperti halaman yang memang digarap, bukan cuma dirangkai.
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Redesign modular · struktur ulang · lebih rapi</span>
+          <h1>Halaman depan yang jelas, tenang, dan nggak terasa tempelan template.</h1>
+          <p class="lede">
+            Kita pecah struktur, rapikan ritme visual, lalu bikin copy yang berhenti pamer.
+            Hasilnya harus terasa seperti halaman yang memang punya niat — bukan sekadar kumpulan efek.
           </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#visual">Lihat revisi</a>
-            <a class="btn btn-secondary" href="#detail">Apa yang berubah</a>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#struktur">Lihat struktur baru</a>
+            <a class="btn btn-secondary" href="#prinsip">Baca prinsip</a>
           </div>
-          <div class="hero-notes">
-            <div class="note"><b>Lebih singkat</b><span>Tidak ada kalimat yang cuma numpang pamer.</span></div>
-            <div class="note"><b>Lebih nyata</b><span>Visualnya pakai foto yang terasa hidup, bukan render kosong.</span></div>
-            <div class="note"><b>Lebih rapi</b><span>Spacing, hierarki, dan CTA dibuat lebih jelas.</span></div>
+
+          <div class="hero-pills" aria-label="Sorotan redesign">
+            <div class="pill-card">
+              <strong>Modular</strong>
+              <span>HTML, CSS, dan JS dipisah biar gampang dirawat.</span>
+            </div>
+            <div class="pill-card">
+              <strong>Editorial</strong>
+              <span>Komposisi lebih tenang, copy lebih pendek, visual lebih jujur.</span>
+            </div>
+            <div class="pill-card">
+              <strong>Responsive</strong>
+              <span>Layout tetap enak di desktop, tablet, dan HP.</span>
+            </div>
           </div>
         </div>
 
-        <div class="media-stack">
-          <div class="media-side">
-            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Workspace editorial" />
-            <div class="caption">Nuansa yang dicari: bersih, mahal, tapi masih berasa manusia yang ngerjain.</div>
+        <div class="hero-visual reveal">
+          <div class="hero-card hero-card--main">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80"
+              alt="Workspace dengan laptop dan suasana editorial"
+              loading="eager"
+            />
           </div>
-          <div class="media-panel media-main">
-            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80" alt="Meja kerja dengan laptop dan cahaya alami" />
+          <div class="hero-card hero-card--side">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+              alt="Workspace terang dengan komposisi sederhana"
+              loading="lazy"
+            />
           </div>
-          <div class="float-card">
-            <div class="kpi">1 style</div>
-            <div class="small">Satu bahasa visual. Satu arah. Nggak rame sendiri.</div>
+          <aside class="hero-note">
+            <span class="hero-note__label">Arah desain</span>
+            <strong>Lebih sedikit gaya. Lebih banyak arah.</strong>
+            <p>Gue buang elemen yang cuma bikin rame, lalu kasih ruang buat headline, gambar, dan CTA kerja dengan jelas.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="masalah" class="section section--soft">
+      <div class="wrap section-head reveal">
+        <div>
+          <span class="section-kicker">01 · Kenapa harus dirombak</span>
+          <h2>Masalahnya bukan di warna. Masalahnya di rasa halaman yang terlalu generik.</h2>
+        </div>
+        <p class="section-lede">Kalau struktur dan copy masih terasa dibikin dari pola yang sama, tampilan secantik apa pun tetap akan kebaca sebagai template.</p>
+      </div>
+
+      <div class="wrap feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-card__media">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80" alt="Detail meja kerja dan tangan yang sedang menulis" loading="lazy" />
+          </div>
+          <div class="feature-card__body">
+            <span class="tag">Copy</span>
+            <h3>Kalimat yang terlalu semangat bikin halaman terasa palsu.</h3>
+            <p>Copy harus singkat, spesifik, dan nggak ngebutuhin kata-kata mewah untuk meyakinkan orang.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-card__media">
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80" alt="Laptop di meja kerja dengan pencahayaan lembut" loading="lazy" />
+          </div>
+          <div class="feature-card__body">
+            <span class="tag">Visual</span>
+            <h3>Gambar yang terlalu glossy justru bikin jarak.</h3>
+            <p>Lebih baik foto yang terasa nyata dan punya konteks, dibanding gambar yang terlalu dipoles dan generik.</p>
+          </div>
+        </article>
+
+        <article class="feature-card feature-card--text reveal">
+          <div class="feature-card__body">
+            <span class="tag">Ritme</span>
+            <h3>Kalau semua blok tampil sama, mata nggak punya tempat istirahat.</h3>
+            <p>Perlu variasi besar-kecil, padat-ringan, terang-gelap supaya halaman terasa dirancang, bukan disusun otomatis.</p>
+            <div class="mini-list">
+              <span>• satu headline utama</span>
+              <span>• satu visual utama</span>
+              <span>• satu CTA yang jelas</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="struktur" class="section section--dark">
+      <div class="wrap section-head reveal section-head--dark">
+        <div>
+          <span class="section-kicker section-kicker--dark">02 · Struktur baru</span>
+          <h2>Alur halaman dibuat seperti artikel produk, bukan brosur yang dipaksakan premium.</h2>
+        </div>
+        <p class="section-lede section-lede--dark">Kita bikin halaman yang punya jeda, punya urutan, dan punya alasan kenapa tiap section muncul di situ.</p>
+      </div>
+
+      <div class="wrap structure-grid">
+        <div class="structure-card reveal">
+          <p class="structure-card__label">Navigasi</p>
+          <strong>Header singkat, sticky, dan nggak ganggu bacaan.</strong>
+          <span>Link penting tetap terlihat. Tombol utama tetap gampang dijangkau.</span>
+        </div>
+        <div class="structure-card reveal">
+          <p class="structure-card__label">Hero</p>
+          <strong>Satu pesan utama, satu gambar utama, satu tujuan.</strong>
+          <span>Headline nggak perlu muter. Pengunjung harus paham halaman ini tentang apa dalam 5 detik.</span>
+        </div>
+        <div class="structure-card reveal">
+          <p class="structure-card__label">Proof</p>
+          <strong>Jangan minta percaya lewat janji kosong.</strong>
+          <span>Kasih bukti bentuk: komponen rapi, informasi jelas, dan desain yang konsisten.</span>
+        </div>
+        <div class="structure-card structure-card--wide reveal">
+          <div class="file-tree">
+            <span class="file-tree__title">Rencana file modular</span>
+            <code>
+              /root/apple-site/<br />
+              ├── index.html<br />
+              ├── styles/main.css<br />
+              ├── styles/layout.css<br />
+              ├── styles/components.css<br />
+              ├── scripts/main.js<br />
+              ├── scripts/ui.js<br />
+              ├── scripts/animations.js<br />
+              └── assets/
+            </code>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="perubahan" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Yang gue rapihin dari versi sebelumnya.</h2>
-          <p class="desc">Biar nggak kerasa generik, page ini digeser ke arah editorial: lebih banyak ruang, headline lebih tajam, dan isi nggak dipaksa terdengar “premium” terus-menerus.</p>
+    <section id="prinsip" class="section">
+      <div class="wrap split-layout">
+        <div class="split-layout__media reveal">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80" alt="Ruangan kerja dengan layout yang bersih" loading="lazy" />
         </div>
+        <div class="split-layout__copy reveal">
+          <span class="section-kicker">03 · Prinsip art direction</span>
+          <h2>Jangan tambahin lapisan gaya. Potong yang nggak perlu.</h2>
+          <p>
+            Strateginya bukan bikin halaman jadi lebih “wow”, tapi bikin halaman jadi lebih meyakinkan.
+            Itu datang dari ritme, penempatan, dan keputusan untuk berhenti sebelum semuanya jadi ramai.
+          </p>
 
-        <div class="grid">
-          <article class="card grid-a">
-            <div class="card-inner">
-              <span class="tag">Copy</span>
-              <h3>Kalimatnya dipotong. Nggak perlu muter-muter buat bilang hal yang sederhana.</h3>
-              <p>Bahasa yang terlalu “jualan” biasanya langsung kebaca AI. Di sini, copy dibikin lebih pendek dan lebih spesifik.</p>
-            </div>
-            <div class="img"><img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=1400&q=80" alt="Tangan menulis catatan di meja kerja" /></div>
-            <div class="fade"></div>
-          </article>
-
-          <article class="card grid-b">
-            <div class="card-inner">
-              <span class="tag">Visual</span>
-              <h3>Foto dipilih yang terasa kebetulan, bukan terlalu dipoles.</h3>
-              <p>Gambar natural bikin halaman lebih meyakinkan daripada aset yang terlalu “stock” atau terlalu glossy.</p>
-            </div>
-            <div class="img"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Laptop dengan layar kode di meja kerja" /></div>
-            <div class="fade"></div>
-          </article>
-
-          <article class="card grid-c">
-            <div class="card-inner">
-              <span class="tag">Ritme</span>
-              <h3>Card nggak dipaksa seragam.</h3>
-              <p>Variasi ukuran bikin page terasa dibangun dengan niat, bukan hasil copy-paste komponen.</p>
-            </div>
-          </article>
-
-          <article class="card grid-d">
-            <div class="card-inner">
-              <span class="tag">Arah</span>
-              <h3>Fokus utamanya bukan “wow”, tapi “oh, ini enak dilihat”.</h3>
-              <p>Yang ditonjolkan cuma hal yang perlu: pesan utama, visual utama, dan tombol yang jelas.</p>
-              <div class="specs">
-                <div class="spec"><strong>3</strong><span>Section utama yang langsung kebaca</span></div>
-                <div class="spec"><strong>1</strong><span>Accent color supaya nggak berisik</span></div>
-                <div class="spec"><strong>0</strong><span>Jargon AI, KPI palsu, atau copy ngawang</span></div>
-                <div class="spec"><strong>∞</strong><span>Bisa gue arahkan ke brand apa pun</span></div>
+          <div class="principles-list">
+            <div class="principle-item">
+              <span class="principle-item__num">01</span>
+              <div>
+                <strong>Serif untuk judul, sans untuk isi.</strong>
+                <p>Supaya headline punya bobot, tapi isi tetap gampang dibaca.</p>
               </div>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="visual" class="section">
-      <div class="wrap split">
-        <div class="panel panel-media">
-          <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1600&q=80" alt="Ruang kerja terang dengan laptop" />
-        </div>
-        <div class="panel panel-copy">
-          <div>
-            <div class="eyebrow" style="margin-bottom:16px"><span class="eyebrow-dot"></span> Visual yang lebih manusiawi</div>
-            <p class="quote">Kalau halaman depan udah kebaca kayak template, orang juga keburu ragu sebelum scroll.</p>
-            <p class="desc">Makanya versi ini dibikin lebih “editorial” daripada “AI marketing”: headline tegas, ruang kosong cukup, dan visual yang nggak ribut minta perhatian.</p>
-          </div>
-
-          <div class="bullet-list">
-            <div class="bullet">
-              <i></i>
-              <div><b>Tipografi lebih berani</b><span>Serif buat headline, sans buat isi. Nggak semua hal harus kelihatan sama.</span></div>
+            <div class="principle-item">
+              <span class="principle-item__num">02</span>
+              <div>
+                <strong>Asimetri kecil, bukan chaos.</strong>
+                <p>Sedikit geser layout biar terasa didesain oleh orang, bukan disalin dari sistem yang terlalu rata.</p>
+              </div>
             </div>
-            <div class="bullet">
-              <i></i>
-              <div><b>Layout lebih manusiawi</b><span>Asimetri kecil bikin page berasa dirancang, bukan disusun otomatis.</span></div>
-            </div>
-            <div class="bullet">
-              <i></i>
-              <div><b>CTA tetap jelas</b><span>Yang penting pengunjung langsung ngerti langkah berikutnya.</span></div>
+            <div class="principle-item">
+              <span class="principle-item__num">03</span>
+              <div>
+                <strong>Satu aksen, satu arah.</strong>
+                <p>Biar halaman nggak berebut perhatian sendiri.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="detail" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Detail kecil, efeknya besar.</h2>
-          <p class="desc">Biasanya yang bikin halaman terasa “AI banget” itu bukan satu elemen, tapi terlalu banyak elemen yang sama-sama minta dipuji. Di sini gue rem.</p>
-        </div>
-        <div class="grid">
-          <article class="card grid-c">
-            <div class="card-inner">
-              <span class="tag">Tone</span>
-              <h3>Bahasa santai tapi nggak asal rame.</h3>
-              <p>Lebih dekat ke manusia, kurang ke brosur otomatis.</p>
-            </div>
-          </article>
-          <article class="card grid-c">
-            <div class="card-inner">
-              <span class="tag">Warna</span>
-              <h3>Hitam, krem, dan biru seperlunya.</h3>
-              <p>Kontras tetap ada, tapi nggak bikin capek mata.</p>
-            </div>
-          </article>
-          <article class="card grid-c">
-            <div class="card-inner">
-              <span class="tag">Foto</span>
-              <h3>Lebih dekat ke dokumenter, bukan render.</h3>
-              <p>Visual hidup selalu ngalahin visual yang terlalu sempurna.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="tindakan" class="section">
-      <div class="wrap cta">
+    <section id="proses" class="section section--soft">
+      <div class="wrap section-head reveal">
         <div>
-          <h3>Kalau mau, gue lanjut bikin versi yang bener-bener ngikut brand lo.</h3>
-          <p>Kasih gue arahan produknya — kopi, fashion, skincare, agency, apa pun — gue rapihin lagi biar landing page-nya nggak cuma bagus, tapi juga terasa punya identitas.</p>
+          <span class="section-kicker">04 · Cara kerja</span>
+          <h2>Eksekusi dibikin sederhana supaya revisi nggak melebar ke mana-mana.</h2>
         </div>
-        <div class="cta-row">
+        <p class="section-lede">Kalau roadmap-nya jelas, hasilnya lebih gampang dipertanggungjawabkan dan lebih cepat dibenerin kalau ada yang salah.</p>
+      </div>
+
+      <div class="wrap process-grid">
+        <article class="process-card reveal">
+          <span class="process-card__num">1</span>
+          <h3>Audit</h3>
+          <p>Identifikasi bagian mana yang bikin halaman terasa generik: copy, komposisi, atau struktur.</p>
+        </article>
+        <article class="process-card reveal">
+          <span class="process-card__num">2</span>
+          <h3>Rebuild modular</h3>
+          <p>Pindahkan style, layout, komponen, dan interaksi ke file masing-masing supaya rapi.</p>
+        </article>
+        <article class="process-card reveal">
+          <span class="process-card__num">3</span>
+          <h3>Polish</h3>
+          <p>Rapikan spacing, micro-interaction, mobile state, lalu cek lagi di browser sebelum publish.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="paket" class="section">
+      <div class="wrap section-head reveal">
+        <div>
+          <span class="section-kicker">05 · Paket kerja</span>
+          <h2>Kalau scope berubah, struktur tetap bisa dipakai ulang.</h2>
+        </div>
+        <p class="section-lede">Ini bukan harga beneran. Ini cara baca scope supaya pengerjaan nggak kabur dan gampang dibagi.</p>
+      </div>
+
+      <div class="wrap pricing-grid">
+        <article class="pricing-card reveal">
+          <div class="pricing-card__top">
+            <span class="pricing-card__label">Blueprint</span>
+            <h3>Struktur inti</h3>
+            <p>Untuk landing page yang butuh fondasi rapi dulu.</p>
+          </div>
+          <ul>
+            <li>1 halaman utama</li>
+            <li>Header, hero, fitur, FAQ</li>
+            <li>CSS & JS terpisah</li>
+          </ul>
+          <a class="btn btn-secondary" href="#cta">Pilih blueprint</a>
+        </article>
+
+        <article class="pricing-card pricing-card--featured reveal">
+          <div class="pricing-card__top">
+            <span class="pricing-card__label">Modular</span>
+            <h3>Rebuild penuh</h3>
+            <p>Untuk halaman yang sudah ada tapi mau dirapikan total.</p>
+          </div>
+          <ul>
+            <li>Refactor layout dan komponen</li>
+            <li>Rekomposisi visual</li>
+            <li>Mobile polish + QA browser</li>
+          </ul>
+          <a class="btn btn-primary" href="#cta">Pilih modular</a>
+        </article>
+
+        <article class="pricing-card reveal">
+          <div class="pricing-card__top">
+            <span class="pricing-card__label">Custom</span>
+            <h3>Adaptasi brand</h3>
+            <p>Kalau arahnya mau disesuaikan ke produk atau brand tertentu.</p>
+          </div>
+          <ul>
+            <li>Voice & visual direction</li>
+            <li>Aset dan copy disesuaikan</li>
+            <li>1–2 iterasi polish</li>
+          </ul>
+          <a class="btn btn-secondary" href="#cta">Pilih custom</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--soft">
+      <div class="wrap section-head reveal">
+        <div>
+          <span class="section-kicker">06 · FAQ</span>
+          <h2>Beberapa pertanyaan yang biasanya muncul duluan.</h2>
+        </div>
+        <p class="section-lede">FAQ ini dibuat singkat supaya nggak jadi tembok teks yang bikin orang malas lanjut.</p>
+      </div>
+
+      <div class="wrap faq-list" data-faq>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Apakah file-nya benar-benar dipisah?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Iya. HTML, CSS, dan JS dipisah ke file masing-masing. Struktur ini memang disiapkan supaya gampang di-maintain dan gampang diubah tanpa bongkar semuanya.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Kenapa nggak pakai efek yang lebih rame?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Karena masalah awalnya justru terasa generik. Jadi solusinya bukan nambah efek, tapi merapikan arah visual dan mengurangi noise.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Apakah bisa diubah ke brand lain?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Bisa. Setelah fondasi modular jadi, gaya visual dan copy tinggal digeser ke tone brand yang lo mau.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span>Kalau revisi masih kurang, apa langkah berikutnya?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer" hidden>
+            <p>Kita bisa lanjut ke tahap polish: sesuaikan art direction, ganti aset, dan bikin versi yang lebih spesifik ke audiens atau produk tertentu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="section cta-section">
+      <div class="wrap cta-card reveal">
+        <div>
+          <span class="section-kicker section-kicker--dark">07 · Siap dieksekusi</span>
+          <h2>Kalau mau, gue lanjutkan sampai live-nya bener-bener layak dibuka.</h2>
+          <p>Bisa gue lanjutkan ke repo, polish terakhir, lalu update link publiknya setelah desain modular ini beres.</p>
+        </div>
+        <div class="hero-actions hero-actions--dark">
           <a class="btn btn-primary" href="https://adhitamawtelyu.github.io/visionary-pro-landing/">Buka live</a>
-          <a class="btn btn-secondary" href="#perubahan">Cek revisi</a>
+          <a class="btn btn-secondary" href="#top">Balik ke atas</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>© 2026 Visionary Pro. Dibuat supaya tampil rapi tanpa terasa generik.</div>
-      <div class="foot-links">
-        <a href="#">Privasi</a>
-        <a href="#">Ketentuan</a>
-        <a href="#">Kontak</a>
+      <div>
+        <strong>Visionary Pro</strong>
+        <p>Landing page modular, editorial, dan lebih gampang dirawat.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#masalah">Masalah</a>
+        <a href="#struktur">Struktur</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-meta">
+        <span id="currentYear"></span>
+        <span>HTML · CSS · JS terpisah</span>
       </div>
     </div>
   </footer>
